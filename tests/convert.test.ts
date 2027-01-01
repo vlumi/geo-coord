@@ -7,6 +7,45 @@ import {
 } from "../src/convert.js";
 
 describe("Convert", () => {
+  describe("Just below a degree or minute boundary", () => {
+    test("12.9999999999 stays below 13°", () =>
+      expect(latitudeToDMS(12.9999999999)).toEqual({
+        degrees: 12,
+        minutes: 59,
+        seconds: 59.99999964,
+        hemisphere: "N",
+      }));
+    test("-12.499999999999 stays below 12°30′", () =>
+      expect(longitudeToDMS(-12.499999999999)).toEqual({
+        degrees: 12,
+        minutes: 29,
+        seconds: 59.999999996,
+        hemisphere: "W",
+      }));
+    test("a difference below the seconds precision carries to the next degree", () =>
+      expect(latitudeToDMS(0.9999999999999)).toEqual({
+        degrees: 1,
+        minutes: 0,
+        seconds: 0,
+        hemisphere: "N",
+      }));
+    test.each([12.9999999999, -12.499999999999, 0.9999999999999, 89.9999999999])(
+      "%s converts back",
+      (value) => {
+        for (const [toDMS, toDD] of [
+          [latitudeToDMS, latitudeToDD],
+          [longitudeToDMS, longitudeToDD],
+        ] as const) {
+          const { degrees, minutes, seconds, hemisphere } = toDMS(value);
+          expect(toDD(degrees, minutes, seconds, hemisphere)).toBeCloseTo(
+            value,
+            12,
+          );
+        }
+      },
+    );
+  });
+
   describe("Latitude to DD", () => {
     describe("Extremes", () => {
       test("0°0′0″N", () => expect(latitudeToDD(0, 0, 0, "N")).toBe(0));

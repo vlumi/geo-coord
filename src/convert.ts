@@ -34,10 +34,7 @@ export const latitudeToDMS = (dd: number): DMS<LatitudeHemisphere> => {
     throw new Error(`Invalid latitude: ${dd}`);
   }
   const sign = Math.sign(dd);
-  const absDegrees = Math.abs(dd);
-  const degrees = Math.floor(round(absDegrees));
-  const minutes = Math.floor(round(60 * (absDegrees - degrees)));
-  const seconds = round(3600 * (absDegrees - degrees) - 60 * minutes);
+  const { degrees, minutes, seconds } = toDMSParts(dd);
   const hemisphere: LatitudeHemisphere =
     Object.is(sign, 0) || sign > 0 ? "N" : "S";
   return { degrees, minutes, seconds, hemisphere };
@@ -74,19 +71,22 @@ export const longitudeToDMS = (dd: number): DMS<LongitudeHemisphere> => {
     throw new Error(`Invalid longitude: ${dd}`);
   }
   const sign = Math.sign(dd);
-  const absDegrees = Math.abs(dd);
-  const degrees = Math.floor(round(absDegrees));
-  const minutes = Math.floor(round(60 * (absDegrees - degrees)));
-  const seconds = round(3600 * (absDegrees - degrees) - 60 * minutes);
+  const { degrees, minutes, seconds } = toDMSParts(dd);
   const hemisphere: LongitudeHemisphere =
     Object.is(sign, 0) || sign > 0 ? "E" : "W";
   return { degrees, minutes, seconds, hemisphere };
 };
 
-/** To nine decimals, and never -0: a tiny negative from floating point becomes a plain zero. */
-const round = (num: number): number => {
-  const PRECISION = 10 ** 9;
-  return Math.round(num * PRECISION) / PRECISION || 0;
+// Round once in billionths of an arcsecond so carries propagate across units.
+const toDMSParts = (dd: number) => {
+  const scale = 10 ** 9;
+  const total = Math.round(Math.abs(dd) * 3600 * scale);
+  const wholeMinutes = Math.floor(total / (60 * scale));
+  return {
+    degrees: Math.floor(wholeMinutes / 60),
+    minutes: wholeMinutes % 60,
+    seconds: (total % (60 * scale)) / scale,
+  };
 };
 
 const convertToDD = (
