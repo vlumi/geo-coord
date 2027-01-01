@@ -27,6 +27,8 @@ describe("parseCoordinates", () => {
     expect(() => parseCoordinates("N35.6812 139.7671")).toThrow(/^Invalid arguments: "N35\.6812 139\.7671" \(/);
     expect(() => parseCoordinates("95, 0")).toThrow(/"95, 0" \(.*95/);
     expect(() => parseCoordinates(95, 0)).toThrow(/Invalid arguments/);
+    expect(() => parseCoordinates({ latitude: 95, longitude: 0 })).toThrow("Invalid arguments: 95,0");
+    expect(() => parseCoordinates("89.9 59 59 N 10 E")).toThrow(/Latitude exceeds 90 degrees/);
   });
 });
 

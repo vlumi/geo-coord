@@ -64,5 +64,44 @@ describe("Parse part", () => {
       const that = sink();
       expect(() => parseObject(that, { latitude: 0, longitude: "0" })).toThrow();
     });
+    test.each([
+      [95, 0],
+      [0, 200],
+      [-90.0001, 0],
+      [Number.NaN, 0],
+      [0, Number.POSITIVE_INFINITY],
+    ])("out of range or not a number: %s, %s", (latitude, longitude) => {
+      expect(() => parseObject(sink(), { latitude, longitude })).toThrow(
+        /^Invalid arguments: /,
+      );
+    });
+    test("DMS parts that are not numbers", () => {
+      expect(() =>
+        parseObject(sink(), {
+          latitude: { degrees: "35", hemisphere: "N" },
+          longitude: { degrees: 139, hemisphere: "E" },
+        }),
+      ).toThrow(/^Invalid arguments: 35,0,0,N/);
+      expect(() =>
+        parseObject(sink(), {
+          latitude: { degrees: 35, hemisphere: "N" },
+          longitude: { degrees: 139, minutes: "46", hemisphere: "E" },
+        }),
+      ).toThrow(/^Invalid arguments: /);
+      expect(() =>
+        parseObject(sink(), {
+          latitude: { degrees: 35, hemisphere: 1 },
+          longitude: { degrees: 139, hemisphere: "E" },
+        }),
+      ).toThrow(/^Invalid arguments: /);
+    });
+    test("DMS parts that are NaN", () => {
+      expect(() =>
+        parseObject(sink(), {
+          latitude: { degrees: Number.NaN, hemisphere: "N" },
+          longitude: { degrees: 139, hemisphere: "E" },
+        }),
+      ).toThrow(/degrees outside of range/);
+    });
   });
 });

@@ -12,16 +12,16 @@ export const latitudeToDD = (
   if (!LATITUDE_HEMISPHERES.includes(hemisphere)) {
     throw new Error(`Invalid latitude hemisphere value: ${hemisphere}`);
   }
-  if (degrees < 0 || degrees > 90) {
+  if (!(degrees >= 0 && degrees <= 90)) {
     throw new Error(`Latitude degrees outside of range: ${degrees}`);
   }
-  if (minutes < 0 || minutes >= 60) {
+  if (!(minutes >= 0 && minutes < 60)) {
     throw new Error(`Latitude minutes outside of range: ${minutes}`);
   }
-  if (seconds < 0 || seconds >= 60) {
+  if (!(seconds >= 0 && seconds < 60)) {
     throw new Error(`Latitude seconds outside of range: ${seconds}`);
   }
-  if (degrees === 90 && (minutes > 0 || seconds > 0)) {
+  if (degrees + minutes / 60 + seconds / 3600 > 90) {
     throw new Error(
       `Latitude exceeds 90 degrees: ${degrees}° ${minutes}′ ${seconds}″ ${hemisphere}`,
     );
@@ -49,16 +49,16 @@ export const longitudeToDD = (
   if (!LONGITUDE_HEMISPHERES.includes(hemisphere)) {
     throw new Error(`Invalid longitude hemisphere value: ${hemisphere}`);
   }
-  if (degrees < 0 || degrees > 180) {
+  if (!(degrees >= 0 && degrees <= 180)) {
     throw new Error(`Longitude degrees outside of range: ${degrees}`);
   }
-  if (minutes < 0 || minutes >= 60) {
+  if (!(minutes >= 0 && minutes < 60)) {
     throw new Error(`Longitude minutes outside of range: ${minutes}`);
   }
-  if (seconds < 0 || seconds >= 60) {
+  if (!(seconds >= 0 && seconds < 60)) {
     throw new Error(`Longitude seconds outside of range: ${seconds}`);
   }
-  if (degrees === 180 && (minutes > 0 || seconds > 0)) {
+  if (degrees + minutes / 60 + seconds / 3600 > 180) {
     throw new Error(
       `Longitude exceeds 180 degrees: ${degrees}° ${minutes}′ ${seconds}″ ${hemisphere}`,
     );

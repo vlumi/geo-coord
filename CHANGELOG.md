@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `latitudeToDMS` and `longitudeToDMS` returned negative minutes or seconds for a value within a billionth of a degree below a whole degree or minute, such as `12.9999999999`, which `latitudeToDD` and `longitudeToDD` then refused (#47)
+- Input that is not a coordinate is refused instead of passed through: a `{ latitude, longitude }` object out of range or `NaN`, DMS parts that are `NaN` or not numbers, and fractional degrees whose minutes and seconds carry past 90° or 180° (#52)
 
 ## [1.0.1] - 2026-09-11
 
