@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `latitudeToDMS` and `longitudeToDMS` returned negative minutes or seconds for a value within a billionth of a degree below a whole degree or minute, such as `12.9999999999`, which `latitudeToDD` and `longitudeToDD` then refused (#47)
+- `distanceKm` returned `NaN` for some exactly antipodal points, and with it `interpolate`, `midpoint` and the track distances (#50)
 
 ## [1.0.1] - 2026-09-11
 

@@ -24,7 +24,8 @@ const angularDistance = (from: DDCoordinates, to: DDCoordinates): number => {
   const a =
     Math.sin(Δφ / 2) ** 2 +
     Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) ** 2;
-  return 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  // Rounding can leave a just above 1 for antipodal points.
+  return 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
 };
 
 /** Great-circle distance between two points, in kilometres. */
