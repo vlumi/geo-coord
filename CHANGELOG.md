@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- More ways of writing coordinates parse: a sentence-ending full stop (`35.68°N, 139.77°E.`), both values in one run (`35.68N139.77E`), hyphenated degrees, minutes and seconds with a hemisphere letter (`35-40-30N 139-46-00E`), and surrounding text whose words contain a capital N, S, E or W (`Sydney -33.87 151.21`) (#57)
+
+### Changed
+
+- A number with a positive exponent (`1e1 2e1`) is no longer read as a coordinate; the negative exponent a tiny value is printed with still is (#57)
+
 ### Fixed
 
 - `latitudeToDMS` and `longitudeToDMS` returned negative minutes or seconds for a value within a billionth of a degree below a whole degree or minute, such as `12.9999999999`, which `latitudeToDD` and `longitudeToDD` then refused (#47)
