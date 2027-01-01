@@ -42,14 +42,16 @@ export const splitAtAntimeridian = (
     const previous = path[i - 1];
     if (previous && Math.abs(point.longitude - previous.longitude) > 180) {
       const edge = previous.longitude > 0 ? 180 : -180;
-      const t =
-        (edge - previous.longitude) /
-        (point.longitude + 2 * edge - previous.longitude);
+      const toEdge = edge - previous.longitude;
+      const span = point.longitude + 2 * edge - previous.longitude;
+      // No span: both ends are on the antimeridian, one written 180 and the other -180.
+      const t = span === 0 ? 0 : toEdge / span;
       const latitude =
         previous.latitude + (point.latitude - previous.latitude) * t;
-      piece.push({ latitude, longitude: edge });
+      // An end already on its edge is the cut itself, not a second point there.
+      if (t > 0) piece.push({ latitude, longitude: edge });
       finish();
-      piece = [{ latitude, longitude: -edge }];
+      piece = t < 1 ? [{ latitude, longitude: -edge }] : [];
     }
     piece.push({ latitude: point.latitude, longitude: point.longitude });
   });
