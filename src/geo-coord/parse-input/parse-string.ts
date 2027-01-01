@@ -22,6 +22,12 @@ const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\
 const loneLetter = /(?<![\p{L}])[nsew](?![\p{L}])/giu;
 
 /**
+ * A dash standing for a minus sign, as typeset text writes it: directly before a number, and not after a
+ * number or a letter, where a dash separates instead ("35–40", "35°N–139°E").
+ */
+const typographicMinus = /(?<![\p{L}\d.])[\u2010-\u2015\u2212\uFE63\uFF0D](?=\.?\d)/gu;
+
+/**
  * Hemisphere marks as people actually type them — lowercase letters, the
  * English words, and any words the caller supplies — become the capital
  * letters the tokenizer reads. Without this a lowercase "s" was a separator
@@ -48,7 +54,7 @@ export default (that: CoordSink, input: string, words?: Readonly<Record<string, 
     parseValues(that, Number(uri[1]), Number(uri[2]));
     return;
   }
-  const splitInput: (number | string)[] = normalizeHemispheres(input, words)
+  const splitInput: (number | string)[] = normalizeHemispheres(input.replace(typographicMinus, "-"), words)
     .split(splitter)
     .filter((value) => value !== "")
     .flatMap((token) => {
