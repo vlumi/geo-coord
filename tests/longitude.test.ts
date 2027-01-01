@@ -70,6 +70,31 @@ describe("Longitude", () => {
       expect(pieces[1]?.[3]?.latitude).toBeCloseTo(17.333, 3);
       expect(pieces[2]?.[0]?.longitude).toBe(180);
     });
+    test("a step from 180 to -180 runs along the edge, with no NaN", () => {
+      expect(splitAtAntimeridian(path([180, 10], [-180, 20]))).toEqual([
+        path([-180, 10], [-180, 20]),
+      ]);
+      expect(splitAtAntimeridian(path([-180, 10], [180, 20]))).toEqual([
+        path([180, 10], [180, 20]),
+      ]);
+      expect(
+        splitAtAntimeridian(path([170, 0], [180, 10], [-180, 20], [-170, 30])),
+      ).toEqual([
+        path([170, 0], [180, 10]),
+        path([-180, 10], [-180, 20], [-170, 30]),
+      ]);
+    });
+    test("a point exactly on the edge is not doubled at the cut", () => {
+      expect(splitAtAntimeridian(path([170, 0], [180, 10], [-170, 30]))).toEqual(
+        [path([170, 0], [180, 10]), path([-180, 10], [-170, 30])],
+      );
+      expect(
+        splitAtAntimeridian(path([170, 0], [-180, 10], [-170, 30])),
+      ).toEqual([path([170, 0], [180, 10]), path([-180, 10], [-170, 30])]);
+      expect(
+        splitAtAntimeridian(path([-170, 0], [180, 10], [170, 30])),
+      ).toEqual([path([-170, 0], [-180, 10]), path([180, 10], [170, 30])]);
+    });
     test("a path without a crossing is one piece", () =>
       expect(splitAtAntimeridian(path([10, 0], [20, 1]))).toEqual([
         path([10, 0], [20, 1]),
