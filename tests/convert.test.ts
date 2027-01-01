@@ -7,6 +7,35 @@ import {
 } from "../src/convert.js";
 
 describe("Convert", () => {
+  describe("Values that are not coordinates", () => {
+    test.each([
+      [Number.NaN, 0, 0],
+      [10, Number.NaN, 0],
+      [10, 0, Number.NaN],
+      [Number.POSITIVE_INFINITY, 0, 0],
+    ])("%s° %s′ %s″ is refused", (degrees, minutes, seconds) => {
+      expect(() => latitudeToDD(degrees, minutes, seconds, "N")).toThrow(
+        /outside of range/,
+      );
+      expect(() => longitudeToDD(degrees, minutes, seconds, "E")).toThrow(
+        /outside of range/,
+      );
+    });
+    test("fractional degrees cannot carry minutes past the limit", () => {
+      expect(() => latitudeToDD(89.9, 59, 59, "N")).toThrow(
+        /Latitude exceeds 90 degrees/,
+      );
+      expect(() => longitudeToDD(179.5, 59, 0, "W")).toThrow(
+        /Longitude exceeds 180 degrees/,
+      );
+    });
+    test("fractional degrees below the limit are kept", () => {
+      expect(latitudeToDD(89.5, 29, 59, "N")).toBeCloseTo(89.99972, 5);
+      expect(latitudeToDD(89, 59, 59.999, "S")).toBeLessThan(0);
+      expect(longitudeToDD(179.5, 30, 0, "E")).toBe(180);
+    });
+  });
+
   describe("Just below a degree or minute boundary", () => {
     test("12.9999999999 stays below 13°", () =>
       expect(latitudeToDMS(12.9999999999)).toEqual({
