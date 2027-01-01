@@ -9,8 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `latitudeToDMS` and `longitudeToDMS` returned negative minutes or seconds for a value within a billionth of a degree below a whole degree or minute, such as `12.9999999999`, which `latitudeToDD` and `longitudeToDD` then refused (#47)
 - `splitAtAntimeridian` gave `NaN` latitudes for a step between a point at 180 and one at -180, and doubled a point lying exactly on ±180 at the cut (#51)
+- `latitudeToDMS` and `longitudeToDMS` returned negative minutes or seconds for a value within a billionth of a degree below a whole degree or minute, such as `12.9999999999`, which `latitudeToDD` and `longitudeToDD` then refused (#47)
+- A typographic minus sign (U+2212) or dash directly before a number was treated as a separator, so `−33.87 151.21` parsed as the northern point without any error (#49)
 
 ## [1.0.1] - 2026-09-11
 
