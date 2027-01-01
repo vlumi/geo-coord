@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-01
+
 ### Added
 
 - More ways of writing coordinates parse: a sentence-ending full stop (`35.68°N, 139.77°E.`), both values in one run (`35.68N139.77E`), hyphenated degrees, minutes and seconds with a hemisphere letter (`35-40-30N 139-46-00E`), and surrounding text whose words contain a capital N, S, E or W (`Sydney -33.87 151.21`) (#57)
@@ -124,7 +126,11 @@ First stable release. The exported API is now covered by semantic versioning.
 
 - Initial release with `latitudeToDecimal` and `longitudeToDecimal` conversion functions
 
-[Unreleased]: https://github.com/vlumi/geo-coord/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/vlumi/geo-coord/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/vlumi/geo-coord/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/vlumi/geo-coord/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/vlumi/geo-coord/compare/v0.3.1...v1.0.0
+[0.3.1]: https://github.com/vlumi/geo-coord/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/vlumi/geo-coord/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/vlumi/geo-coord/releases/tag/v0.2.0
 [0.1.1]: https://github.com/vlumi/geo-coord/releases/tag/v0.1.1
