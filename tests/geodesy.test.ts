@@ -36,6 +36,26 @@ describe("Geodesy", () => {
           { latitude: -90, longitude: 0 },
         ),
       ).toBeCloseTo(MEAN_EARTH_RADIUS_KM * Math.PI, 6));
+    test("half the circumference for antipodal points, never NaN", () => {
+      // Haversine loses precision at the antipode: good to a few decimetres there.
+      const half = MEAN_EARTH_RADIUS_KM * Math.PI;
+      expect(
+        distanceKm(
+          { latitude: -70.09125937242061, longitude: 26.69932351447642 },
+          { latitude: 70.09125937242061, longitude: -153.30067648552358 },
+        ),
+      ).toBeCloseTo(half, 2);
+      for (let latitude = -89.5; latitude < 90; latitude += 0.37) {
+        for (let longitude = -179.5; longitude < 0; longitude += 7.3) {
+          expect(
+            distanceKm(
+              { latitude, longitude },
+              { latitude: -latitude, longitude: longitude + 180 },
+            ),
+          ).toBeCloseTo(half, 2);
+        }
+      }
+    });
     test("zero for the same point", () =>
       expect(distanceKm(helsinki, helsinki)).toBe(0));
     test("symmetric", () =>
